@@ -5,7 +5,7 @@
    Version 3.0
 ========================================= */
 
-const CACHE_NAME = "pereira-academy-v3";
+const CACHE_NAME = "pereira-academy-v4";
 
 const APP_FILES = [
   "./",
