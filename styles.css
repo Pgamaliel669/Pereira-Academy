@@ -680,3 +680,98 @@ main {
   background: linear-gradient(145deg, #1b1914, #101010) !important;
   color: #f5f5f2 !important;
 }
+
+/* =====================================
+   PEREIRA ACADEMY
+   COURSE ENGINE DESIGN
+===================================== */
+
+.academy-course-card,
+.academy-course-detail {
+  background: #111111;
+  border: 1px solid rgba(201,164,92,0.2);
+  border-radius: 18px;
+  padding: 22px;
+  margin-top: 22px;
+  color: #f5f5f2;
+}
+
+.academy-course-icon {
+  color: #c9a45c;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.academy-course-category {
+  color: #c9a45c;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.academy-course-info h3,
+.academy-course-detail h2 {
+  color: #f5f5f2;
+  font-family: var(--font-title);
+  margin: 12px 0;
+}
+
+.academy-course-info p,
+.academy-course-detail p {
+  color: #aaaaaa;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.academy-course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 18px 0;
+}
+
+.academy-course-meta span {
+  color: #c9a45c;
+  background: #211e17;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.academy-course-button,
+.academy-back-button {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid #c9a45c;
+  border-radius: 9px;
+  padding: 12px 17px;
+  background: #c9a45c;
+  color: #090909 !important;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.academy-back-button {
+  background: transparent;
+  color: #c9a45c !important;
+  margin-bottom: 10px;
+}
+
+.academy-course-detail h3 {
+  color: #f5f5f2;
+  margin-top: 28px;
+}
+
+.academy-module-list {
+  padding-left: 22px;
+  margin-top: 15px;
+}
+
+.academy-module-list li {
+  color: #cccccc;
+  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  line-height: 1.5;
+}
