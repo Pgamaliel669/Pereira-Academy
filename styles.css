@@ -591,3 +591,92 @@ button:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* =====================================
+   PEREIRA ACADEMY
+   DARK MODE VISUAL FIX
+===================================== */
+
+html,
+body {
+  background: #090909 !important;
+  color: #f5f5f2 !important;
+  min-height: 100%;
+}
+
+main {
+  background: #090909 !important;
+  color: #f5f5f2 !important;
+}
+
+.page {
+  background: #090909;
+  color: #f5f5f2;
+}
+
+.feature-card,
+.empty-state,
+.stat-card,
+.profile-card {
+  background: #111111 !important;
+  color: #f5f5f2 !important;
+  border-color: rgba(255,255,255,0.08);
+}
+
+.progress-card {
+  background: linear-gradient(135deg, #1d1b16, #111111) !important;
+  color: #f5f5f2 !important;
+}
+
+.progress-card h2,
+.feature-card h3,
+.empty-state h2,
+.profile-card h2,
+.mentor-card h2 {
+  color: #f5f5f2 !important;
+}
+
+.feature-card p,
+.empty-state p,
+.profile-card p,
+.progress-bottom {
+  color: #a5a5a5 !important;
+}
+
+.header {
+  background: #090909 !important;
+  color: #f5f5f2 !important;
+}
+
+.brand-name strong {
+  color: #f5f5f2;
+}
+
+.brand-symbol {
+  color: #c9a45c;
+}
+
+.bottom-nav {
+  background: #0f0f0f !important;
+}
+
+.nav-item {
+  color: #929292;
+}
+
+.nav-item.active {
+  color: #c9a45c !important;
+}
+
+.quote-card {
+  background: #111111 !important;
+}
+
+.quote-card p {
+  color: #f5f5f2 !important;
+}
+
+.mentor-card {
+  background: linear-gradient(145deg, #1b1914, #101010) !important;
+  color: #f5f5f2 !important;
+}
