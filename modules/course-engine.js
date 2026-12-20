@@ -80,7 +80,7 @@ window.CourseEngine = (() => {
     if (!container) return;
 
     const modules = course.modules.map((module, index) => `
-      <li>${index + 1}. ${escapeHTML(module)}</li>
+      <li>${escapeHTML(module)}</li>
     `).join("");
 
     container.innerHTML = `
