@@ -1,1 +1,238 @@
-<!html DOCTYPE>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="PEREIRA ACADEMY - Aprende, desarrolla habilidades y construye tu futuro.">
+
+  <title>PEREIRA ACADEMY</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="app-container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-symbol">P</div>
+        <div class="brand-name">
+          <strong>PEREIRA</strong>
+          <span>ACADEMY</span>
+        </div>
+      </div>
+
+      <button class="profile-button" aria-label="Mi perfil">
+        GP
+      </button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+
+      <!-- HOME -->
+      <section id="home-page" class="page active">
+
+        <div class="welcome">
+          <span class="eyebrow">TU FUTURO COMIENZA AQUÍ</span>
+          <h1>Bienvenido a tu<br><span>academia.</span></h1>
+          <p>Aprende hoy. Construye el futuro que deseas.</p>
+        </div>
+
+        <!-- DAILY PROGRESS -->
+        <div class="progress-card">
+          <div class="progress-top">
+            <div>
+              <span class="card-label">TU ACTIVIDAD</span>
+              <h2>Tu aprendizaje</h2>
+            </div>
+            <span class="progress-number">0%</span>
+          </div>
+
+          <div class="progress-track">
+            <div class="progress-fill"></div>
+          </div>
+
+          <div class="progress-bottom">
+            <span>Comienza tu primera lección</span>
+            <span>0 / 100</span>
+          </div>
+        </div>
+
+        <!-- QUICK ACCESS -->
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">EXPLORA</span>
+            <h2>Tu academia</h2>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+
+          <button class="feature-card" data-page="courses">
+            <div class="feature-icon">▤</div>
+            <h3>Cursos</h3>
+            <p>Descubre nuevas habilidades.</p>
+            <span class="feature-arrow">↗</span>
+          </button>
+
+          <button class="feature-card" data-page="learning">
+            <div class="feature-icon">◈</div>
+            <h3>Aprendizaje</h3>
+            <p>Continúa tus estudios.</p>
+            <span class="feature-arrow">↗</span>
+          </button>
+
+          <button class="feature-card" data-page="progress">
+            <div class="feature-icon">▥</div>
+            <h3>Mi progreso</h3>
+            <p>Observa tu evolución.</p>
+            <span class="feature-arrow">↗</span>
+          </button>
+
+          <button class="feature-card" data-page="mentor">
+            <div class="feature-icon">✧</div>
+            <h3>Jaxteller AI</h3>
+            <p>Tu tutor inteligente.</p>
+            <span class="feature-arrow">↗</span>
+          </button>
+
+        </div>
+
+        <!-- MOTIVATION -->
+        <div class="quote-card">
+          <span class="quote-mark">“</span>
+          <p>La educación es la inversión más poderosa para transformar tu futuro.</p>
+          <span class="quote-author">PEREIRA ACADEMY</span>
+        </div>
+
+      </section>
+
+      <!-- COURSES -->
+      <section id="courses-page" class="page">
+        <span class="eyebrow">FORMACIÓN</span>
+        <h1>Explora tus<br><span>posibilidades.</span></h1>
+        <p class="page-description">
+          Aquí encontrarás tus próximos cursos y programas educativos.
+        </p>
+
+        <div class="empty-state">
+          <div class="empty-icon">▤</div>
+          <h2>Tu biblioteca comienza aquí</h2>
+          <p>Próximamente incorporaremos cursos reales y rutas de aprendizaje.</p>
+        </div>
+      </section>
+
+      <!-- LEARNING -->
+      <section id="learning-page" class="page">
+        <span class="eyebrow">TU FORMACIÓN</span>
+        <h1>Mi <span>aprendizaje.</span></h1>
+
+        <div class="empty-state">
+          <div class="empty-icon">◈</div>
+          <h2>Aún no tienes lecciones</h2>
+          <p>Cuando te inscribas en un curso aparecerán aquí tus clases.</p>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progress-page" class="page">
+        <span class="eyebrow">ESTADÍSTICAS</span>
+        <h1>Tu <span>progreso.</span></h1>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <strong>0</strong>
+            <span>Cursos activos</span>
+          </div>
+          <div class="stat-card">
+            <strong>0%</strong>
+            <span>Avance total</span>
+          </div>
+          <div class="stat-card">
+            <strong>0</strong>
+            <span>Lecciones</span>
+          </div>
+          <div class="stat-card">
+            <strong>0</strong>
+            <span>Logros</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI MENTOR -->
+      <section id="mentor-page" class="page">
+        <span class="eyebrow">INTELIGENCIA ARTIFICIAL</span>
+        <h1>Conoce a <span>Jaxteller.</span></h1>
+
+        <div class="mentor-card">
+          <div class="mentor-avatar">J</div>
+          <h2>Jaxteller AI</h2>
+          <span class="mentor-status">TU MENTOR PERSONAL</span>
+          <p>
+            Un espacio dedicado a resolver tus dudas, ayudarte a estudiar
+            y acompañarte en tu crecimiento.
+          </p>
+          <span class="coming-soon">PRÓXIMAMENTE</span>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="profile-page" class="page">
+        <span class="eyebrow">CUENTA PERSONAL</span>
+        <h1>Mi <span>perfil.</span></h1>
+
+        <div class="profile-card">
+          <div class="profile-avatar">GP</div>
+          <h2>Estudiante</h2>
+          <p>Miembro de Pereira Academy</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" aria-label="Navegación principal">
+
+      <button class="nav-item active" data-page="home">
+        <span>⌂</span>
+        <small>Inicio</small>
+      </button>
+
+      <button class="nav-item" data-page="courses">
+        <span>▤</span>
+        <small>Cursos</small>
+      </button>
+
+      <button class="nav-item" data-page="learning">
+        <span>◈</span>
+        <small>Aprender</small>
+      </button>
+
+      <button class="nav-item" data-page="progress">
+        <span>▥</span>
+        <small>Progreso</small>
+      </button>
+
+      <button class="nav-item" data-page="profile">
+        <span>○</span>
+        <small>Perfil</small>
+      </button>
+
+    </nav>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
