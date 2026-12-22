@@ -79,7 +79,7 @@ window.CourseEngine = (() => {
 
     if (!container) return;
 
-    const modules = course.modules.map((module, index) => `
+    const modules = (course.modules || []).map((module, index) => `
       <li>${escapeHTML(module)}</li>
     `).join("");
 
@@ -109,9 +109,9 @@ window.CourseEngine = (() => {
 
         <h3>Contenido del curso</h3>
 
-        <ol class="academy-module-list">
-          ${modules}
-        </ol>
+        ${modules
+          ? `<ol class="academy-module-list">${modules}</ol>`
+          : `<p>${escapeHTML(course.sourceNote || "Consulta el temario completo en la página oficial del proveedor.")}</p>`}
 
         <a
           class="academy-course-button"

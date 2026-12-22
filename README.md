@@ -35,7 +35,10 @@ pereira-academy/
 ├── service-worker.js
 ├── README.md
 ├── icon-192.png
-└── icon-512.png
+├── icon-512.png
+├── apple-touch-icon.png
+├── data/courses.js
+└── modules/course-engine.js
 ```
 
 ## Módulos
@@ -54,8 +57,8 @@ pereira-academy/
 - [x] Navegación JavaScript
 - [x] Configuración PWA
 - [x] Service Worker inicial
-- [ ] Registro del Service Worker
-- [ ] Iconos oficiales
+- [x] Registro del Service Worker
+- [x] Iconos oficiales
 - [ ] Publicación en GitHub Pages
 - [ ] Sincronización de datos
 - [ ] Integración de inteligencia artificial

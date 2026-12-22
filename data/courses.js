@@ -9,36 +9,27 @@ window.PereiraCourses = [
 
   {
     id: "html-basic",
-    title: "Learn Basic HTML",
+    title: "Aprender HTML básico",
     category: "Programación",
     provider: "freeCodeCamp",
     level: "Principiante",
     duration: "3 horas",
-    language: "Inglés",
+    language: "Español",
     price: "Gratuito",
 
     description:
-      "Aprende a construir páginas web utilizando HTML desde cero.",
+      "Aprende a construir páginas web simples usando etiquetas HTML para agregar texto, imágenes y enlaces.",
 
     image: "code",
 
     externalUrl:
-      "https://www.freecodecamp.org/learn/basic-html",
+      "https://www.freecodecamp.org/espanol/catalog",
 
-    modules: [
-      "Introducción a HTML",
-      "Encabezados y párrafos",
-      "Atributos HTML",
-      "Estructura de documentos",
-      "Listas y enlaces",
-      "Imágenes y contenido multimedia",
-      "Elementos semánticos",
-      "Formularios",
-      "Proyecto práctico",
-      "Evaluación final"
-    ],
+    modules: [],
 
-    status: "available"
+    status: "available",
+    verifiedAt: "2026-12-22",
+    sourceNote: "Datos del catálogo oficial de freeCodeCamp en español. El temario completo se consulta en la página oficial del proveedor."
   }
 
 ];
