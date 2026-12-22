@@ -21,18 +21,35 @@ window.CourseEngine = (() => {
     })[char]);
   }
 
+  function filtered() {
+    const query = (document.getElementById("course-search")?.value || "")
+      .toLowerCase().trim();
+    const category = document.getElementById("course-category")?.value || "";
+    const level = document.getElementById("course-level")?.value || "";
+    return courses.filter(course =>
+      (!query || `${course.title} ${course.provider} ${course.category} ${course.description}`
+        .toLowerCase().includes(query)) &&
+      (!category || course.category === category) &&
+      (!level || course.level === level)
+    );
+  }
+
   function render() {
 
     const container = document.getElementById(containerId);
 
     if (!container) return;
 
-    if (!courses.length) {
-      container.innerHTML = "<p>No hay cursos disponibles.</p>";
+    const visible = filtered();
+    const count = document.getElementById("courses-count");
+    if (count) count.textContent = `${visible.length} curso(s) real(es) verificado(s)`;
+
+    if (!visible.length) {
+      container.innerHTML = "<p>Ningún curso coincide con ese filtro.</p>";
       return;
     }
 
-    container.innerHTML = courses.map(course => `
+    container.innerHTML = visible.map(course => `
 
       <article class="academy-course-card">
 
@@ -52,6 +69,7 @@ window.CourseEngine = (() => {
             <span>${escapeHTML(course.level)}</span>
             <span>${escapeHTML(course.duration)}</span>
             <span>${escapeHTML(course.price)}</span>
+            <span>${escapeHTML(course.provider)}</span>
           </div>
 
           <button
@@ -105,7 +123,11 @@ window.CourseEngine = (() => {
           <span>${escapeHTML(course.level)}</span>
           <span>${escapeHTML(course.duration)}</span>
           <span>${escapeHTML(course.provider)}</span>
+          <span>${escapeHTML(course.language)}</span>
+          <span>${escapeHTML(course.price)}</span>
         </div>
+        <p><strong>Certificado:</strong> ${escapeHTML(course.certificate || "No especificado por el proveedor")}</p>
+        <p><strong>Verificado:</strong> ${escapeHTML(course.verifiedAt || "Pendiente de verificación")}</p>
 
         <h3>Contenido del curso</h3>
 
@@ -192,6 +214,22 @@ window.CourseEngine = (() => {
       const label = container.querySelector("[data-progress-value]");
       if (label) label.textContent = `${range.value}%`;
     });
+
+    const fillSelect = (id, values) => {
+      const select = document.getElementById(id);
+      if (!select) return;
+      [...new Set(values)].sort().forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      });
+      select.addEventListener("change", render);
+    };
+    fillSelect("course-category", courses.map(c => c.category));
+    fillSelect("course-level", courses.map(c => c.level));
+    document.getElementById("course-search")
+      ?.addEventListener("input", render);
 
     render();
 

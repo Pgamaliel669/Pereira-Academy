@@ -783,3 +783,12 @@ main {
 .session-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .progress-note { font-size: 0.85rem; opacity: 0.75; }
 .backup-card { margin-top: 24px; display: grid; gap: 12px; }
+
+
+/* Fase 3: catálogo */
+.catalog-tools { display: grid; gap: 10px; margin: 18px 0 8px; }
+.catalog-tools input, .catalog-tools select {
+  width: 100%; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid rgba(197,164,109,.45);
+  background: rgba(255,255,255,.06); color: inherit; font: inherit;
+}
