@@ -792,3 +792,9 @@ main {
   border: 1px solid rgba(197,164,109,.45);
   background: rgba(255,255,255,.06); color: inherit; font: inherit;
 }
+
+
+/* Mejoras: biblioteca y continuar */
+.favorites-toggle { display: flex; align-items: center; gap: 8px; }
+.favorite-button { margin-top: 8px; }
+#continue-card { margin: 18px 0; }

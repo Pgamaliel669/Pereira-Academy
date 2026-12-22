@@ -15,14 +15,15 @@ window.PereiraProgress = (() => {
   function load() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (!raw) return { courses: {}, sessions: [] };
+      if (!raw) return { courses: {}, sessions: [], favorites: [] };
       const data = JSON.parse(raw);
       return {
         courses: data.courses || {},
-        sessions: Array.isArray(data.sessions) ? data.sessions : []
+        sessions: Array.isArray(data.sessions) ? data.sessions : [],
+        favorites: Array.isArray(data.favorites) ? data.favorites : []
       };
     } catch {
-      return { courses: {}, sessions: [] };
+      return { courses: {}, sessions: [], favorites: [] };
     }
   }
 
@@ -115,10 +116,28 @@ window.PereiraProgress = (() => {
     }
     save({
       courses: data.courses || {},
-      sessions: Array.isArray(data.sessions) ? data.sessions : []
+      sessions: Array.isArray(data.sessions) ? data.sessions : [],
+      favorites: Array.isArray(data.favorites) ? data.favorites : []
     });
   }
 
-  return { getCourse, startCourse, setProgress, addSession, stats, exportJSON, importJSON };
+  function toggleFavorite(courseId) {
+    const data = load();
+    const index = data.favorites.indexOf(courseId);
+    if (index >= 0) data.favorites.splice(index, 1);
+    else data.favorites.push(courseId);
+    save(data);
+    return data.favorites.includes(courseId);
+  }
+
+  function isFavorite(courseId) {
+    return load().favorites.includes(courseId);
+  }
+
+  function favorites() {
+    return load().favorites;
+  }
+
+  return { getCourse, startCourse, setProgress, addSession, stats, exportJSON, importJSON, toggleFavorite, isFavorite, favorites };
 
 })();

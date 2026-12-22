@@ -147,6 +147,25 @@ document.addEventListener("DOMContentLoaded", () => {
     setText("stat-minutes", stats.minutes);
     setText("stat-streak", stats.streak);
 
+    const continueCard = document.getElementById("continue-card");
+    if (continueCard) {
+      const started = (window.PereiraCourses || [])
+        .filter(course => stats.courses[course.id])
+        .sort((a, b) => (stats.courses[b.id].lastAccess || "")
+          .localeCompare(stats.courses[a.id].lastAccess || ""));
+      const last = started[0];
+      continueCard.innerHTML = last
+        ? `<article class="academy-course-card">
+             <div class="academy-course-info">
+               <span class="academy-course-category">CONTINÚA DONDE IBAS</span>
+               <h3>${last.title.replace(/[<>&"]/g, "")}</h3>
+               <p>Avance manual: ${stats.courses[last.id].progress || 0}% · Racha: ${stats.streak} día(s)</p>
+               <a class="academy-course-button" href="${stats.courses[last.id].lastUrl || last.externalUrl}" target="_blank" rel="noopener noreferrer">Seguir estudiando ↗</a>
+             </div>
+           </article>`
+        : "";
+    }
+
     const learning = document.getElementById("learning-list");
     if (learning) {
       const started = (window.PereiraCourses || []).filter(

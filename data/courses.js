@@ -1,4 +1,4 @@
-/* PEREIRA ACADEMY - COURSE DATABASE v2.0.0
+/* PEREIRA ACADEMY - COURSE DATABASE v2.1.0
    Solo cursos reales verificados en la página oficial del proveedor.
    Lo no publicado por el proveedor se marca como no especificado. */
 
@@ -216,6 +216,78 @@ window.PereiraCourses = [
     "modules": [],
     "status": "available",
     "certificate": "Diploma de especialidad SEPE, según el proveedor. Requiere cumplir requisitos de acceso; verificar antes de inscribirse.",
+    "verifiedAt": "2026-12-22",
+    "sourceNote": "Datos contrastados en la página oficial del proveedor. El temario completo se consulta allí."
+  },
+  {
+    "id": "bbc-english",
+    "title": "Cursos de inglés por niveles (Easy English)",
+    "category": "Inglés",
+    "provider": "BBC Learning English",
+    "level": "Principiante",
+    "duration": "No especificado por el proveedor",
+    "language": "Inglés",
+    "price": "Gratuito",
+    "description": "Cursos completos de inglés ordenados por niveles, con vídeos, audios y ejercicios. Sin registro para empezar.",
+    "image": "code",
+    "externalUrl": "https://www.bbc.co.uk/learningenglish/english",
+    "modules": [],
+    "status": "available",
+    "certificate": "Sin certificado: es para aprender por tu cuenta, según la BBC.",
+    "verifiedAt": "2026-12-22",
+    "sourceNote": "Datos contrastados en la página oficial del proveedor. El temario completo se consulta allí."
+  },
+  {
+    "id": "british-council-english",
+    "title": "LearnEnglish: inglés para adultos A1–A2",
+    "category": "Inglés",
+    "provider": "British Council",
+    "level": "Principiante",
+    "duration": "No especificado por el proveedor",
+    "language": "Inglés",
+    "price": "Gratuito",
+    "description": "Autoestudio de gramática, vocabulario y habilidades por niveles A1 y A2.",
+    "image": "code",
+    "externalUrl": "https://learnenglish.britishcouncil.org/",
+    "modules": [],
+    "status": "available",
+    "certificate": "Sin certificado oficial, según el proveedor.",
+    "verifiedAt": "2026-12-22",
+    "sourceNote": "Datos contrastados en la página oficial del proveedor. El temario completo se consulta allí."
+  },
+  {
+    "id": "santander-business",
+    "title": "Negocio, Marketing y Estrategia",
+    "category": "Negocios",
+    "provider": "Santander Open Academy",
+    "level": "Principiante",
+    "duration": "No especificado por el proveedor",
+    "language": "Español",
+    "price": "Gratuito",
+    "description": "Formación online gratuita con certificado: marketing digital, IA aplicada, e-commerce y SEO.",
+    "image": "code",
+    "externalUrl": "https://www.santanderopenacademy.com/es/sites/courses/skills/business_marketing_strategy.html",
+    "modules": [],
+    "status": "available",
+    "certificate": "Certificado de finalización al completar cada curso, según Santander.",
+    "verifiedAt": "2026-12-22",
+    "sourceNote": "Datos contrastados en la página oficial del proveedor. El temario completo se consulta allí."
+  },
+  {
+    "id": "hubspot-inbound",
+    "title": "Inbound (Nuevo)",
+    "category": "Negocios",
+    "provider": "HubSpot Academy",
+    "level": "Principiante",
+    "duration": "2 h 40 min",
+    "language": "Español",
+    "price": "Gratuito",
+    "description": "Metodología inbound completa: marketing, ventas y servicios centrados en el cliente.",
+    "image": "code",
+    "externalUrl": "https://academy.hubspot.com/es/courses/inbound",
+    "modules": [],
+    "status": "available",
+    "certificate": "Certificación gratuita de HubSpot Academy al aprobar, según el proveedor.",
     "verifiedAt": "2026-12-22",
     "sourceNote": "Datos contrastados en la página oficial del proveedor. El temario completo se consulta allí."
   }

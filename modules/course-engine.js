@@ -26,7 +26,9 @@ window.CourseEngine = (() => {
       .toLowerCase().trim();
     const category = document.getElementById("course-category")?.value || "";
     const level = document.getElementById("course-level")?.value || "";
+    const onlyFavorites = document.getElementById("course-favorites")?.checked;
     return courses.filter(course =>
+      (!onlyFavorites || window.PereiraProgress?.isFavorite(course.id)) &&
       (!query || `${course.title} ${course.provider} ${course.category} ${course.description}`
         .toLowerCase().includes(query)) &&
       (!category || course.category === category) &&
@@ -176,6 +178,13 @@ window.CourseEngine = (() => {
 
       if (!button) return;
 
+      const favoriteButton = event.target.closest("[data-favorite]");
+      if (favoriteButton) {
+        window.PereiraProgress?.toggleFavorite(favoriteButton.dataset.favorite);
+        render();
+        return;
+      }
+
       const startLink = event.target.closest("[data-course-start]");
       if (startLink) {
         const course = courses.find(item => item.id === startLink.dataset.courseStart);
@@ -230,6 +239,8 @@ window.CourseEngine = (() => {
     fillSelect("course-level", courses.map(c => c.level));
     document.getElementById("course-search")
       ?.addEventListener("input", render);
+    document.getElementById("course-favorites")
+      ?.addEventListener("change", render);
 
     render();
 
