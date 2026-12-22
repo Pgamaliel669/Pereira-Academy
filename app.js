@@ -12,8 +12,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const featureButtons = document.querySelectorAll(".feature-card");
   const profileButton = document.querySelector(".profile-button");
 
-  // NAVEGACIÓN
-  function navigateTo(pageName) {
+  const VALID_PAGES = ["home","courses","learning","progress","mentor","profile"];
+
+  // NAVEGACIÓN (con rutas # para que el botón atrás funcione)
+  function navigateTo(pageName, updateHash = true) {
+    if (!VALID_PAGES.includes(pageName)) pageName = "home";
+    if (updateHash && location.hash !== `#${pageName}`) {
+      history.pushState({ page: pageName }, "", `#${pageName}`);
+    }
 
     const targetPage = document.getElementById(
       `${pageName}-page`
@@ -197,8 +203,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // INICIAR APLICACIÓN
-  navigateTo("home");
+  window.addEventListener("hashchange", () => {
+    navigateTo(location.hash.replace("#", "") || "home", false);
+  });
+  window.addEventListener("popstate", () => {
+    navigateTo(location.hash.replace("#", "") || "home", false);
+  });
+
+  // INICIAR APLICACIÓN (respeta la ruta si se abre con #cursos etc.)
+  navigateTo(location.hash.replace("#", "") || "home", false);
   renderProgress();
 
   registerServiceWorker();
