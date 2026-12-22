@@ -117,9 +117,24 @@ window.CourseEngine = (() => {
           class="academy-course-button"
           href="${escapeHTML(course.externalUrl)}"
           target="_blank"
-          rel="noopener noreferrer">
-          Comenzar curso oficial ↗
+          rel="noopener noreferrer"
+          data-course-start="${escapeHTML(course.id)}">
+          ${window.PereiraProgress?.getCourse(course.id) ? "Continuar curso oficial ↗" : "Comenzar curso oficial ↗"}
         </a>
+
+        <div class="progress-controls">
+          <label>
+            Mi avance manual: <strong data-progress-value>${window.PereiraProgress?.getCourse(course.id)?.progress || 0}%</strong>
+            <input type="range" min="0" max="100" step="1"
+              value="${window.PereiraProgress?.getCourse(course.id)?.progress || 0}"
+              data-progress-range="${escapeHTML(course.id)}">
+          </label>
+          <div class="session-row">
+            <button class="academy-course-button" data-session-minutes="10" data-course-id="${escapeHTML(course.id)}">+10 min</button>
+            <button class="academy-course-button" data-session-minutes="30" data-course-id="${escapeHTML(course.id)}">+30 min de estudio</button>
+          </div>
+          <p class="progress-note">Avance manual guardado en este navegador. No se sincroniza automáticamente con el proveedor.</p>
+        </div>
 
       </article>
 
@@ -139,6 +154,24 @@ window.CourseEngine = (() => {
 
       if (!button) return;
 
+      const startLink = event.target.closest("[data-course-start]");
+      if (startLink) {
+        const course = courses.find(item => item.id === startLink.dataset.courseStart);
+        window.PereiraProgress?.startCourse(startLink.dataset.courseStart, course?.externalUrl);
+        return;
+      }
+
+      const sessionButton = event.target.closest("[data-session-minutes]");
+      if (sessionButton) {
+        window.PereiraProgress?.startCourse(sessionButton.dataset.courseId);
+        window.PereiraProgress?.addSession(
+          sessionButton.dataset.courseId,
+          sessionButton.dataset.sessionMinutes
+        );
+        sessionButton.textContent = "✓ Registrado";
+        return;
+      }
+
       const action = button.dataset.courseAction;
 
       if (action === "details") {
@@ -149,6 +182,15 @@ window.CourseEngine = (() => {
         render();
       }
 
+    });
+
+    container.addEventListener("input", event => {
+      const range = event.target.closest("[data-progress-range]");
+      if (!range) return;
+      window.PereiraProgress?.startCourse(range.dataset.progressRange);
+      window.PereiraProgress?.setProgress(range.dataset.progressRange, range.value);
+      const label = container.querySelector("[data-progress-value]");
+      if (label) label.textContent = `${range.value}%`;
     });
 
     render();

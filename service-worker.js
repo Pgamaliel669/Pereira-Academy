@@ -5,7 +5,7 @@
    Version 3.0
 ========================================= */
 
-const CACHE_NAME = "pereira-academy-v4";
+const CACHE_NAME = "pereira-academy-v5";
 
 const APP_FILES = [
   "./",
@@ -14,6 +14,7 @@ const APP_FILES = [
   "./app.js",
   "./manifest.json",
   "./data/courses.js",
+  "./modules/progress.js",
   "./modules/course-engine.js"
 ];
 

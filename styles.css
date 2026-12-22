@@ -775,3 +775,11 @@ main {
   border-bottom: 1px solid rgba(255,255,255,0.07);
   line-height: 1.5;
 }
+
+
+/* Fase 2: progreso real */
+.progress-controls { margin-top: 20px; display: grid; gap: 14px; }
+.progress-controls input[type="range"] { width: 100%; accent-color: var(--gold); }
+.session-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.progress-note { font-size: 0.85rem; opacity: 0.75; }
+.backup-card { margin-top: 24px; display: grid; gap: 12px; }

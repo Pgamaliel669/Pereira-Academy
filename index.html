@@ -60,16 +60,16 @@
               <span class="card-label">TU ACTIVIDAD</span>
               <h2>Tu aprendizaje</h2>
             </div>
-            <span class="progress-number">0%</span>
+            <span class="progress-number" id="home-progress-number">0%</span>
           </div>
 
           <div class="progress-track">
-            <div class="progress-fill"></div>
+            <div class="progress-fill" id="home-progress-fill"></div>
           </div>
 
           <div class="progress-bottom">
-            <span>Comienza tu primera lección</span>
-            <span>0 / 100</span>
+            <span id="home-progress-label">Comienza tu primera lección</span>
+            <span id="home-progress-count">0 / 100</span>
           </div>
         </div>
 
@@ -144,11 +144,7 @@
         <span class="eyebrow">TU FORMACIÓN</span>
         <h1>Mi <span>aprendizaje.</span></h1>
 
-        <div class="empty-state">
-          <div class="empty-icon">◈</div>
-          <h2>Aún no tienes lecciones</h2>
-          <p>Cuando te inscribas en un curso aparecerán aquí tus clases.</p>
-        </div>
+        <div id="learning-list"></div>
       </section>
 
       <!-- PROGRESS -->
@@ -158,21 +154,30 @@
 
         <div class="stats-grid">
           <div class="stat-card">
-            <strong>0</strong>
+            <strong id="stat-active">0</strong>
             <span>Cursos activos</span>
           </div>
           <div class="stat-card">
-            <strong>0%</strong>
+            <strong id="stat-progress">0%</strong>
             <span>Avance total</span>
           </div>
           <div class="stat-card">
-            <strong>0</strong>
-            <span>Lecciones</span>
+            <strong id="stat-minutes">0</strong>
+            <span>Minutos de estudio</span>
           </div>
           <div class="stat-card">
-            <strong>0</strong>
-            <span>Logros</span>
+            <strong id="stat-streak">0</strong>
+            <span>Días de racha</span>
           </div>
+        </div>
+
+        <div class="backup-card">
+          <h2>Copia de seguridad</h2>
+          <p>Tu progreso se guarda en este navegador. Exporta una copia para no perderlo si cambias de móvil.</p>
+          <button class="academy-course-button" id="export-progress">Exportar copia (JSON)</button>
+          <label class="academy-course-button" for="import-progress">Importar copia</label>
+          <input type="file" id="import-progress" accept="application/json" hidden>
+          <p id="backup-status" role="status"></p>
         </div>
       </section>
 
@@ -241,6 +246,7 @@
 
   
 <script src="data/courses.js"></script>
+<script src="modules/progress.js"></script>
 <script src="modules/course-engine.js"></script>
 <script src="app.js"></script>
 </body>

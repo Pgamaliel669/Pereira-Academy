@@ -118,8 +118,88 @@ document.addEventListener("DOMContentLoaded", () => {
 
   }
 
+  // PROGRESO REAL
+  function renderProgress() {
+    if (!window.PereiraProgress) return;
+    const stats = window.PereiraProgress.stats();
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    setText("home-progress-number", `${stats.average}%`);
+    setText("home-progress-count", `${stats.average} / 100`);
+    setText(
+      "home-progress-label",
+      stats.active
+        ? `${stats.active} curso(s) en marcha · ${stats.minutes} min de estudio`
+        : "Comienza tu primera lección"
+    );
+    const fill = document.getElementById("home-progress-fill");
+    if (fill) fill.style.width = `${stats.average}%`;
+    setText("stat-active", stats.active);
+    setText("stat-progress", `${stats.average}%`);
+    setText("stat-minutes", stats.minutes);
+    setText("stat-streak", stats.streak);
+
+    const learning = document.getElementById("learning-list");
+    if (learning) {
+      const started = (window.PereiraCourses || []).filter(
+        course => stats.courses[course.id]
+      );
+      learning.innerHTML = started.length
+        ? started.map(course => {
+            const record = stats.courses[course.id];
+            const title = course.title.replace(/[<>&"]/g, "");
+            return `<article class="academy-course-card">
+              <div class="academy-course-info">
+                <span class="academy-course-category">${course.provider}</span>
+                <h3>${title}</h3>
+                <p>Avance manual: ${record.progress || 0}% · Último acceso: ${new Date(record.lastAccess).toLocaleDateString("es-ES")}</p>
+                <a class="academy-course-button" href="${record.lastUrl || course.externalUrl}" target="_blank" rel="noopener noreferrer">Continuar donde iba ↗</a>
+              </div>
+            </article>`;
+          }).join("")
+        : `<div class="empty-state">
+             <div class="empty-icon">◈</div>
+             <h2>Aún no tienes lecciones</h2>
+             <p>Cuando empieces un curso aparecerá aquí con tu avance.</p>
+           </div>`;
+    }
+  }
+
+  document.addEventListener("pereira-progress-changed", renderProgress);
+
+  const exportButton = document.getElementById("export-progress");
+  if (exportButton) {
+    exportButton.addEventListener("click", () => {
+      const blob = new Blob([window.PereiraProgress.exportJSON()], {
+        type: "application/json"
+      });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "pereira-academy-progreso.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+  }
+
+  const importInput = document.getElementById("import-progress");
+  if (importInput) {
+    importInput.addEventListener("change", async () => {
+      const status = document.getElementById("backup-status");
+      try {
+        const text = await importInput.files[0].text();
+        window.PereiraProgress.importJSON(text);
+        if (status) status.textContent = "Copia importada correctamente.";
+      } catch {
+        if (status) status.textContent = "Ese archivo no es una copia válida.";
+      }
+    });
+  }
+
   // INICIAR APLICACIÓN
   navigateTo("home");
+  renderProgress();
 
   registerServiceWorker();
 
